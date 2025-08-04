@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebComponent PlayGround</title>
+  </head>
+  <body>
+    <my-awesome-component />
+    <template id="my-awesome-component">
+      <style>
+        :host {
+          color: green;
+        }
+      </style>
+      <h1>My Awesome Component</h1>
+    </template>
+    <script>
+      class MyAwesomeComponent extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: "open" });
+          const template = document.getElementById("my-awesome-component");
+          this.shadowRoot.appendChild(template.content.cloneNode(true));
+        }
+      }
+
+      customElements.define("my-awesome-component", MyAwesomeComponent);
+    </script>
+  </body>
+</html>
